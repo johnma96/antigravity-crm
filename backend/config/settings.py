@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'corsheaders',
     # Local
     'users.apps.UsersConfig',
+    'properties.apps.PropertiesConfig',
 ]
 
 MIDDLEWARE = [
