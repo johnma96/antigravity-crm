@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     'properties.apps.PropertiesConfig',
     'clients.apps.ClientsConfig',
     'documents.apps.DocumentsConfig',
+    'finance.apps.FinanceConfig',
 ]
 
 MIDDLEWARE = [
