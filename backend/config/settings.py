@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     # Local
     'users.apps.UsersConfig',
     'properties.apps.PropertiesConfig',
+    'clients.apps.ClientsConfig',
 ]
 
 MIDDLEWARE = [
