@@ -19,19 +19,14 @@ export default function LoginPage() {
         setError("");
 
         try {
-            // TODO: Replace with actual backend endpoint when ready
-            // const response = await api.post("/auth/login/", { username, password });
-            // localStorage.setItem("token", response.data.token);
+            const response = await api.post("/auth/login/", { username, password });
+            localStorage.setItem("token", response.data.token);
 
-            // Mock login for UI testing
-            if (username === "admin" && password === "admin") {
-                localStorage.setItem("token", "mock-token");
-                router.push("/dashboard");
-            } else {
-                throw new Error("Credenciales inválidas (Try admin/admin)");
-            }
+            // Redirect on success
+            router.push("/dashboard");
         } catch (err: any) {
-            setError(err.response?.data?.message || err.message || "Error al iniciar sesión");
+            console.error("Login error:", err);
+            setError(err.response?.data?.non_field_errors?.[0] || "Credenciales inválidas");
         } finally {
             setLoading(false);
         }

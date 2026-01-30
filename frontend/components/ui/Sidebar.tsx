@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
     LayoutDashboard,
     Users,
@@ -22,6 +22,12 @@ const navigation = [
 
 export function Sidebar() {
     const pathname = usePathname();
+    const router = useRouter();
+
+    const handleLogout = () => {
+        localStorage.removeItem("token");
+        router.push("/login");
+    };
 
     return (
         <div className="sidebar flex flex-col justify-between">
@@ -51,11 +57,14 @@ export function Sidebar() {
             </div>
 
             <div>
-                <Link href="/settings" className="nav-link">
+                <Link href="/dashboard/settings" className={`nav-link ${pathname === "/dashboard/settings" ? "active" : ""}`}>
                     <Settings className="w-5 h-5" />
                     <span>Configuración</span>
                 </Link>
-                <button className="nav-link w-full text-left text-destructive hover:bg-destructive/10">
+                <button
+                    onClick={handleLogout}
+                    className="nav-link w-full text-left text-destructive hover:bg-destructive/10 cursor-pointer"
+                >
                     <LogOut className="w-5 h-5" />
                     <span>Cerrar Sesión</span>
                 </button>
